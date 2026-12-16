@@ -341,10 +341,4 @@ if (page === "settings") {
   });
 }
 
-console.log("script.js loaded");
-console.log("page:", page);
-const tasklistdelet = document.querySelectorAll(".tasklistdelet");
-let tasktime = {
-  starttime: null,
-  endtime: null,
-};
+
