@@ -330,7 +330,6 @@ function initAnalytics() {
   renderAnalyticschart(weekdata);
 }
 
-
 // section settings
 if (page === "settings") {
   const clearbtn = document.querySelector(".clearbtn");
@@ -341,3 +340,11 @@ if (page === "settings") {
     window.location.reload();
   });
 }
+
+console.log("script.js loaded");
+console.log("page:", page);
+const tasklistdelet = document.querySelectorAll(".tasklistdelet");
+let tasktime = {
+  starttime: null,
+  endtime: null,
+};
