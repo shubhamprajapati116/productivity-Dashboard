@@ -3,9 +3,7 @@ const sections = document.querySelector(".sections");
 const dashdarkicon = document.querySelector(".darkmode-icon");
 const darkmodeswitch = document.querySelector(".darkcheckbox");
 const container = document.querySelector(".container");
-
 const addtaskbtnn = document.getElementById("addtaskbtn");
-
 const tasklist = document.querySelector(".tasklist");
 const priorityselect = document.querySelector(".filter-priority");
 const categoryselect = document.querySelector(".filter-category");
@@ -31,7 +29,7 @@ downarrow.forEach((arrow) => {
     }
   });
 });
-dashdarkicon.addEventListener("click", () => { 
+dashdarkicon.addEventListener("click", () => {
   let isdarkmode = container.classList.toggle("open");
   localStorage.setItem("darkmode", isdarkmode);
   if (darkmodeswitch) {
@@ -221,7 +219,6 @@ function dashboardstates(count, compltedtodaytask) {
   counttasks.textContent = count;
   let completionrate = 0;
   if (count > 0) {
-
     completionrate = Math.round((compltedtodaytask / count) * 100);
   }
   if (completionratebox) {
@@ -309,7 +306,7 @@ function initAnalytics() {
   function renderAnalyticschart(weekdata) {
     let weekEntries = Object.entries(weekdata);
 
-    weekEntries.forEach(([key, day], index) => {  
+    weekEntries.forEach(([key, day], index) => {
       const container = daybars[index];
       if (!container) return;
 
@@ -332,7 +329,9 @@ function initAnalytics() {
       container.appendChild(tooltip);
     });
   }
-  console.log("check testing")
+  console.log("check testing");
+
+  console.log("llllllateeeeeeeest commmmmmmittttttttt");
   renderAnalyticschart(weekdata);
 }
 
@@ -346,6 +345,5 @@ if (page === "settings") {
     window.location.reload();
   });
 }
-
 
 console.log("loginfeature");
