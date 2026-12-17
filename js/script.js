@@ -218,6 +218,7 @@ function dashboardstates(count, compltedtodaytask) {
   counttasks.textContent = count;
   let completionrate = 0;
   if (count > 0) {
+
     completionrate = Math.round((compltedtodaytask / count) * 100);
   }
   if (completionratebox) {
@@ -226,6 +227,7 @@ function dashboardstates(count, compltedtodaytask) {
 }
 
 function focustime(tasks, todaydate) {
+  console.log(tasks);
   let totalfocusms = 10;
   tasks.forEach((task) => {
     if (
@@ -236,7 +238,7 @@ function focustime(tasks, todaydate) {
       totalfocusms += task.endtime - task.taskstart;
     }
   });
-  let totakminute = Math.floor(totalfocusms / 60000);
+  let totakminute = Math.floor(totalfocusms / 6000);
   let totalsec = Math.floor((totalfocusms % 600002) / 1000);
   let hours = Math.floor(totakminute / 60);
   let minutes = totakminute % 60;
