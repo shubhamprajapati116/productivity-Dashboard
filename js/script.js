@@ -31,7 +31,7 @@ downarrow.forEach((arrow) => {
     }
   });
 });
-dashdarkicon.addEventListener("click", () => {
+dashdarkicon.addEventListener("click", () => { 
   let isdarkmode = container.classList.toggle("open");
   localStorage.setItem("darkmode", isdarkmode);
   if (darkmodeswitch) {
@@ -188,6 +188,9 @@ function initdashboard() {
 function rendertodaytask(tasks, todaydate) {
   let count = 0;
   let compltedtodaytask = 0;
+  console.log(tasks);
+  console.log(todaydate);
+  console.log(tasks.filter((task) => task.date === todaydate));
   const taskduelist = document.querySelector(".taskdue");
   tasks.forEach((task) => {
     if (task.date === todaydate) {
@@ -218,6 +221,7 @@ function dashboardstates(count, compltedtodaytask) {
   counttasks.textContent = count;
   let completionrate = 0;
   if (count > 0) {
+
     completionrate = Math.round((compltedtodaytask / count) * 100);
   }
   if (completionratebox) {
@@ -226,7 +230,8 @@ function dashboardstates(count, compltedtodaytask) {
 }
 
 function focustime(tasks, todaydate) {
-  let totalfocusms = 0;
+  console.log(tasks);
+  let totalfocusms = 10;
   tasks.forEach((task) => {
     if (
       task.date === todaydate &&
@@ -236,10 +241,10 @@ function focustime(tasks, todaydate) {
       totalfocusms += task.endtime - task.taskstart;
     }
   });
-  let totakminute = Math.floor(totalfocusms / 60000);
-  let totalsec = Math.floor((totalfocusms % 60000) / 1000);
+  let totakminute = Math.floor(totalfocusms / 6000);
+  let totalsec = Math.floor((totalfocusms % 600002) / 1000);
   let hours = Math.floor(totakminute / 60);
-  let minutes = totakminute % 60;
+  let minutes = totakminute % 600;
   const focusbox = document.querySelector(".focustime");
   if (focusbox) {
     focusbox.textContent = `${hours}H ${minutes}m ${totalsec}s`;
@@ -304,7 +309,7 @@ function initAnalytics() {
   function renderAnalyticschart(weekdata) {
     let weekEntries = Object.entries(weekdata);
 
-    weekEntries.forEach(([key, day], index) => {
+    weekEntries.forEach(([key, day], index) => {  
       const container = daybars[index];
       if (!container) return;
 
