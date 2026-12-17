@@ -241,7 +241,7 @@ function focustime(tasks, todaydate) {
   let totakminute = Math.floor(totalfocusms / 6000);
   let totalsec = Math.floor((totalfocusms % 600002) / 1000);
   let hours = Math.floor(totakminute / 60);
-  let minutes = totakminute % 60;
+  let minutes = totakminute % 600;
   const focusbox = document.querySelector(".focustime");
   if (focusbox) {
     focusbox.textContent = `${hours}H ${minutes}m ${totalsec}s`;
