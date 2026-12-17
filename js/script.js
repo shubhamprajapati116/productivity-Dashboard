@@ -188,6 +188,9 @@ function initdashboard() {
 function rendertodaytask(tasks, todaydate) {
   let count = 0;
   let compltedtodaytask = 0;
+  console.log(tasks);
+  console.log(todaydate);
+  console.log(tasks.filter((task) => task.date === todaydate));
   const taskduelist = document.querySelector(".taskdue");
   tasks.forEach((task) => {
     if (task.date === todaydate) {
