@@ -325,6 +325,9 @@ function initAnalytics() {
     Completed: ${day.completed}
    `;
       container.appendChild(tooltip);
+      console.log("container will be hovered");
+      console.log("container will be hovered");
+      console.log("container will be hovered");
     });
   }
   console.log("check testing")
@@ -341,6 +344,3 @@ if (page === "settings") {
     window.location.reload();
   });
 }
-
-
-console.log("loginfeature");
