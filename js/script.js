@@ -31,7 +31,7 @@ downarrow.forEach((arrow) => {
     }
   });
 });
-dashdarkicon.addEventListener("click", () => {
+dashdarkicon.addEventListener("click", () => { 
   let isdarkmode = container.classList.toggle("open");
   localStorage.setItem("darkmode", isdarkmode);
   if (darkmodeswitch) {
@@ -226,7 +226,7 @@ function dashboardstates(count, compltedtodaytask) {
 }
 
 function focustime(tasks, todaydate) {
-  let totalfocusms = 0;
+  let totalfocusms = 10;
   tasks.forEach((task) => {
     if (
       task.date === todaydate &&
@@ -237,7 +237,7 @@ function focustime(tasks, todaydate) {
     }
   });
   let totakminute = Math.floor(totalfocusms / 60000);
-  let totalsec = Math.floor((totalfocusms % 60000) / 1000);
+  let totalsec = Math.floor((totalfocusms % 600002) / 1000);
   let hours = Math.floor(totakminute / 60);
   let minutes = totakminute % 60;
   const focusbox = document.querySelector(".focustime");
@@ -304,7 +304,7 @@ function initAnalytics() {
   function renderAnalyticschart(weekdata) {
     let weekEntries = Object.entries(weekdata);
 
-    weekEntries.forEach(([key, day], index) => {
+    weekEntries.forEach(([key, day], index) => {  
       const container = daybars[index];
       if (!container) return;
 
