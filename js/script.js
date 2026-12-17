@@ -327,6 +327,7 @@ function initAnalytics() {
       container.appendChild(tooltip);
     });
   }
+  console.log("check testing")
   renderAnalyticschart(weekdata);
 }
 
