@@ -330,6 +330,7 @@ function initAnalytics() {
       console.log("container will be hovered");
     });
   }
+  console.log("check testing")
   renderAnalyticschart(weekdata);
 }
 
